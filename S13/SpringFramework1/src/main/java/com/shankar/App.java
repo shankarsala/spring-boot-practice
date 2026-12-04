@@ -11,7 +11,7 @@ public class App
         ApplicationContext context = new ClassPathXmlApplicationContext("spring.xml");
 
 
-        Shop obj1 = (Shop)context.getBean("shopBean1");
+        Shop obj1 = context.getBean("shopBean1", Shop.class);
 //        obj1.setAge(21);
         System.out.println(obj1.getAge());
         obj1.code();
@@ -22,6 +22,9 @@ public class App
 //        obj2.code();
 */
 
+        Computer com = context.getBean(Computer.class);
+
+        Desktop obj =context.getBean(Desktop.class);
 
     }
 }

@@ -17,7 +17,15 @@
     </bean>
 -->
 
-    <bean id="shopBean1" class="com.shankar.Shop" >
+<!--    <bean id="shopBean1" class="com.shankar.Shop"  autowire="byName">-->
+    <bean id="shopBean1" class="com.shankar.Shop"  autowire="byType">
+        <property name="age" value="21"/>
+        <!--        Reference value-->
+        <property name="comp">
+            <bean id="comp1" class="com.shankar.Laptop" primary="true">
+            </bean>
+
+        </property>
 
 <!--        <constructor-arg type="com.shankar.Laptop" ref="lap1"/>
         <constructor-arg  type="int" value="21"/>-->
@@ -25,15 +33,20 @@
 <!--        <constructor-arg index="0" ref="lap1"/>
         <constructor-arg  index="1" value="21"/>-->
 
-        <constructor-arg name="lap" ref="lap1"/>
-        <constructor-arg  name="age" value="21"/>
+<!--        <constructor-arg name="lap" ref="lap1"/>
+        <constructor-arg  name="age" value="21"/>-->
 
-        <!--        Reference value-->
-<!--        <property name="lap" ref="lap1"/>-->
+
     </bean>
 
 
-    <bean id="lap1" class="com.shankar.Laptop">
+<!--    <bean id="comp1" class="com.shankar.Laptop" primary="true">
+    </bean>-->
+
+<!--    <bean id="comp2" class="com.shankar.Desktop" lazy-init="true">
+    </bean>-->
+
+    <bean id="comp2" class="com.shankar.Desktop" >
     </bean>
 
 
